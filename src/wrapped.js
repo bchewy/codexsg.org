@@ -14,7 +14,7 @@ export function announcement() {
 
 const names = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
 const monthPicks = [
-  'january-room', 'february-hack', 'first-talk', 'second-meetup', 'emergency-hacks', 'grab-selfie',
+  'january-room', 'february-hack', 'openclaw-room', 'second-meetup', 'emergency-hacks', 'roundtable-talk',
   'build-clap', 'august-mic', 'astra-team', 'rover', 'worlds', 'smu',
 ];
 
@@ -48,14 +48,14 @@ function cover() {
 
 function firstMeetup() {
   return `<div class="year-copy">
-    <p class="year-kicker">13 March 2026</p>
-    <h2>Our first <em>meetup.</em></h2>
-    <p>One question stuck with us that night.</p>
+    <p class="year-kicker">13 &amp; 19 March 2026</p>
+    <h2>How it <em>started.</em></h2>
+    <p>Six days before our OpenClaw meetup, we left Singtel with a question.</p>
     <p class="year-question">When everyone can build, what do you choose to make?</p>
-    <a class="year-link" href="/events/#first">Revisit meetup #1 ${icon('arrow',17)}</a>
+    <a class="year-link" href="/photos/openclaw/">See meetup #1 ${icon('arrow',17)}</a>
   </div>
   <div class="year-art first-prints">
-    ${print('first-talk','Meetup #1')}
+    ${print('first-talk','13 Mar · Singtel')}
     ${print('openclaw-print','19 Mar · OpenClaw')}
     ${rays}
   </div>`;
@@ -109,7 +109,7 @@ function demos() {
   </div>`;
 }
 
-const highlights = ['friends','racing','build-friends','august-blocks','astra-friends','ducks','slice','worlds','sites-share','rover','august-camera','build-day'];
+const highlights = ['friends','racing','openclaw-group','august-blocks','astra-friends','ducks','slice','worlds','sites-share','rover','august-camera','april-selfie'];
 
 function roll(events) {
   const count = events.reduce((n,e) => n+(photosByEvent.get(e.id)?.length ?? 0), 0);
@@ -150,7 +150,7 @@ export function wrapped(past) {
   const events = past.filter(e => e.start.startsWith('2026-'));
   const chapters = [
     ['cover', '2026 Wrapped', cover()],
-    ['march', 'Our first meetup', firstMeetup()],
+    ['march', 'Two nights in March', firstMeetup()],
     ['calendar', 'Our year in events', calendar(events)],
     ['september', 'Our busiest month', september()],
     ['demos', 'Demo night', demos()],

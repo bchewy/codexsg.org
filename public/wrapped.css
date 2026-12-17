@@ -119,11 +119,12 @@
 .year-snap .rays {right:-4%;top:-24%;width:24%;transform:rotate(-5deg)}
 .year-flower {width:37%;left:-11%;bottom:-16%;transform:rotate(6deg)}
 .year-mascot {width:35%;right:-8%;bottom:-24%;transform:rotate(5deg)}
-.first-prints .print-card:first-child {width:65%;left:6%;top:-3%;transform:rotate(-8deg)}
+.first-prints .print-card:first-child {width:60%;left:-3%;top:1%;transform:rotate(-6deg)}
 .first-prints .print-card:first-child img {aspect-ratio:3/4}
-.first-prints .print-card + .print-card {width:51%;right:-2%;bottom:0;transform:rotate(9deg)}
+.first-prints .print-card + .print-card {width:52%;right:-6%;bottom:0;transform:rotate(6deg)}
 .first-prints .print-card + .print-card img {aspect-ratio:.9;object-position:50% 61%}
-.first-prints .print-card + .print-card figcaption {font-size:clamp(17px,1.58vw,23px)}
+.first-prints .print-card figcaption {font-size:clamp(17px,1.58vw,23px)}
+.first-prints .print-card:first-child figcaption {padding-right:14%}
 .first-prints .rays {top:-1%;right:4%;width:19%}
 [data-scene="calendar"] h2 em,[data-scene="photos"] h2 em {
   font-size:2.05em;display:block;line-height:.86;margin-left:-.02em;letter-spacing:-.075em;
@@ -145,7 +146,7 @@
 .september-prints .print-card:nth-child(2) {top:17%;right:-2%;transform:rotate(9deg)}
 .september-prints .print-card:nth-child(3) {bottom:-2%;left:5%;transform:rotate(-4deg)}
 .september-prints .print-card > img:first-of-type {aspect-ratio:1.74}
-.september-prints .print-card:first-child figcaption,.first-prints .print-card:first-child figcaption {text-align:left;padding-left:7%}
+.september-prints .print-card:first-child figcaption {text-align:left;padding-left:7%}
 .september-prints .print-card:nth-child(2) figcaption {text-align:right;padding-right:6%}
 .september-prints figcaption {font-size:clamp(17px,1.7vw,25px)}
 .september-prints .print-card:nth-child(2) .tape,.september-prints .print-card:nth-child(3) .tape {display:none}
@@ -221,7 +222,7 @@
   .year-flower {left:-8%;bottom:-18%;width:36%}
   .year-mascot {right:-6%;width:33%}
   .print-card figcaption {font-size:clamp(16px,4.8vw,22px)}
-  .first-prints .print-card+.print-card figcaption,.september-prints figcaption {font-size:clamp(13px,3.6vw,19px)}
+  .first-prints .print-card figcaption,.september-prints figcaption {font-size:clamp(13px,3.6vw,19px)}
   .first-prints {width:min(68vw,max(32svh,166px),318px)}
   [data-scene="calendar"] h2 em,[data-scene="photos"] h2 em {font-size:1.48em;display:inline}
   .year-calendar {width:min(85vw,42svh,425px);grid-template-columns:repeat(3,1fr);aspect-ratio:1.16;transform:rotate(1.5deg)}
@@ -253,7 +254,7 @@
   .year-face h2 {font-size:min(35vw,17svh)}
   .year::after {display:none}
   .print-card figcaption {font-size:15px}
-  .september-prints figcaption,.first-prints .print-card+.print-card figcaption {font-size:12px}
+  .september-prints figcaption,.first-prints .print-card figcaption {font-size:12px}
 }
 @media (min-width:741px) and (min-height:521px) and (max-height:680px) {
   .ready .year-bar {padding-block:4px 0}
@@ -301,7 +302,7 @@
   .year-copy .year-note {justify-content:start}
   .year-note svg {transform:none}
   .print-card figcaption {font-size:14px}
-  .first-prints .print-card+.print-card figcaption {font-size:12px}
+  .first-prints .print-card figcaption {font-size:12px}
   .year-shuffle {padding-inline:10px;font-size:13px}
   [data-scene="calendar"] h2 em,[data-scene="photos"] h2 em {display:inline;font-size:1.3em}
 }

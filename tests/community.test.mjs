@@ -222,9 +222,47 @@ test('the archive separates hosted events and visits across the 2026 calendar', 
   assert.equal(cameraRoll([]).length,0);
 });
 
+test('the first four community meetups have numbered albums on the correct dates', () => {
+  const archive = render('/events/', launch);
+  const index = render('/photos/albums/', launch);
+  const meetups = [
+    ['openclaw', '2026-03-19', 8],
+    ['meetup-2', '2026-04-27', 13],
+    ['roundtable', '2026-06-26', 2],
+    ['meetup-4', '2026-08-21', 9],
+  ];
+  for (const [i, [id, date, minimum]] of meetups.entries()) {
+    const label = `Meetup #${i + 1}`;
+    const matching = albums.filter(a => a.albumLabel === label);
+    assert.deepEqual(matching.map(a => a.id), [id]);
+    const [event] = matching;
+    assert.equal(event.start, date);
+    assert.ok(event.title.includes(label));
+    const count = photosByEvent.get(id).length;
+    assert.ok(count >= minimum);
+    const path = `/photos/${id}/`;
+    assert.ok(index.includes(`href="${path}" data-month="${date.slice(0,7)}"`));
+    const card = archive.split(`class="past" id="${id}"`)[1].split('</article>')[0];
+    assert.ok(card.includes(`href="${path}" class="cover" aria-label="View ${count} photos`));
+    assert.ok(render(path, launch).includes(`href="/events/#${id}"`));
+  }
+});
+
+test('March keeps the Singtel event separate from the OpenClaw album', () => {
+  const march = render(wrappedPath, launch).split('<article class="chapter" data-scene="march"')[1].split('</article>')[0];
+  assert.ok(march.includes('13 Mar · Singtel'));
+  assert.ok(march.includes('19 Mar · OpenClaw'));
+  assert.ok(march.includes('href="/photos/openclaw/"'));
+  assert.ok(render('/', launch).includes('href="/events/?month=2026-03#past-title">first meetups'));
+  const singtel = render('/events/', launch).split('class="past" id="first"')[1].split('</article>')[0];
+  assert.ok(singtel.includes('Photos by Akilesh'));
+  assert.ok(singtel.includes('data-view="first-talk"'));
+  assert.doesNotMatch(singtel, /Meetup #1|\/photos\/openclaw\//);
+});
+
 test('each album serves just its own photos, with captions and full-size fallbacks', () => {
   assert.equal(photoBySlug.size, photos.length);
-  assert.ok(photos.length >= 98);
+  assert.ok(photos.length >= 118);
   const index = render('/photos/albums/',launch);
   assert.equal(index.match(/class="album-card"/g)?.length,albums.length);
   for (const a of albums) {

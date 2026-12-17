@@ -106,7 +106,7 @@ function about() {
     <div class="about-head">
       <h2 class="display">Who we are${heart}</h2>
       <div class="prose">
-        <p>Our <a class="text-link" href="/events/#first">first meetup</a> was in March 2026. Most months, we get together in Singapore to trade tips, try new ideas and see what people have built with <a class="text-link" href="https://openai.com/codex/" ${ext}>OpenAI Codex</a>.</p>
+        <p>Our <a class="text-link" href="/events/?month=2026-03#past-title">first meetups</a> were in March 2026. Most months, we get together in Singapore to trade tips, try new ideas and see what people have built with <a class="text-link" href="https://openai.com/codex/" ${ext}>OpenAI Codex</a>.</p>
         <p><a class="text-link" href="${ambassadors}" ${ext}>Codex Ambassadors</a> Brian Chew, Zane Chee and Sherry Jiang host our meetups with a team of local volunteers. You’re welcome even if you’ve never written a line of code.</p>
       </div>
     </div>
@@ -229,6 +229,7 @@ function archiveCard(event) {
     <div class="past-links">
       ${event.albumLabel ? `<a class="inline" href="/photos/${event.id}/">Photos<span class="sr-only"> from ${esc(event.albumLabel)}</span> ${icon('arrow',16)}</a>` : ''}
       ${event.recap ? `<a class="inline" href="${event.recap}" ${ext}>Recap on X ${icon('out',15)}</a>` : ''}
+      ${event.photoRecap ? `<a class="inline" href="${event.photoRecap.url}" ${ext}>Photos by ${esc(event.photoRecap.by)} ${icon('out',15)}</a>` : ''}
       ${event.url ? `<a class="inline" href="${event.url}" ${ext}>Luma ${icon('out',15)}</a>` : ''}
       ${event.portal ? `<a class="inline" href="${event.portal}" ${ext}>Participant portal ${icon('out',15)}</a>` : ''}
     </div>
@@ -268,6 +269,10 @@ function albumCard(event, index) {
 
 function albumPage(active, index) {
   const visible = active ? photosByEvent.get(active.id) : cameraRoll(events);
+  const pair = active && visible.length === 2 && visible[0].widths[0] > visible[0].height && visible[1].widths[0] < visible[1].height;
+  const photoSizes = pair
+    ? '(max-width: 600px) 90vw, (max-width: 1400px) 56vw, 780px'
+    : '(max-width: 740px) 47vw, (max-width: 1350px) 32vw, 405px';
   const photographed = events.filter(event => photosByEvent.has(event.id));
   const records = index ? albums : photographed;
   const label = index ? 'album' : 'photo';
@@ -291,8 +296,8 @@ function albumPage(active, index) {
           <span class="sr-only" aria-live="polite" data-result-count>${total} ${label}s</span>
         </div>`}
       ${index ? `<div class="event-grid" data-results>${albums.map(albumCard).join('')}</div>`
-        : `<div class="photo-grid" data-gallery data-results>
-          ${visible.map((p,i) => galleryLink(p, '(max-width: 740px) 47vw, (max-width: 1350px) 32vw, 405px',i===0)).join('')}
+        : `<div class="photo-grid${pair ? ' photo-pair' : ''}" data-gallery data-results>
+          ${visible.map((p,i) => galleryLink(p, photoSizes, i===0)).join('')}
         </div>`}
       <div class="gallery-end"><a class="inline" href="#main">Back to top ${icon('up',17)}</a></div>
     </section>`;
