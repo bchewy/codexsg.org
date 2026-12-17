@@ -198,9 +198,13 @@ img {max-width:100%;height:auto}
 .fineprint p {font-size:14px;color:#f4f7ff;text-align:center;text-wrap:balance}
 .fineprint p span {display:block}
 .fineprint .brand {font-size:19px}
-.fineprint .brand-city,.footer .inline {color:white}
-.footer .inline {white-space:nowrap}
+.fineprint .brand-city {color:white}
 .fineprint .brand img {background:white;border-radius:11px;width:38px;padding:2px}
+.affiliation {
+  display:inline-flex;align-items:center;gap:9px;flex:none;padding:9px 14px;
+  background:var(--ink);border-radius:14px;font-size:14px;font-weight:550;letter-spacing:-.01em;
+}
+.affiliation:focus-visible {outline-color:white}
 
 /* Event and photo pages */
 .page-head {padding-block:clamp(46px,5vw,80px) 46px}
@@ -310,7 +314,7 @@ html:not(.enhanced) .browse-controls.requires-js {display:none}
 @media (hover:hover) {
   .button:hover {transform:translateY(-2px)}
   .primary:hover {background:var(--deep)}
-  .dark:hover {background:#373b43}
+  .dark:hover,.affiliation:hover {background:#373b43}
   .button.outline:hover,.round:hover {color:white;background:var(--ink);border-color:var(--ink)}
   #viewer .round:hover {background:white;color:var(--ink)}
   .header nav a:hover,.button.plain:hover,.answers summary:hover,.next-copy a:hover {color:var(--blue)}
@@ -370,6 +374,9 @@ html:not(.enhanced) .browse-controls.requires-js {display:none}
   .poster {border-width:7px}
   .feature {padding:26px}
   .row-actions .button {min-height:48px;font-size:15px;padding-inline:20px}
+  .fineprint {flex-wrap:wrap;gap:18px 10px}
+  .fineprint p {order:3;width:100%}
+  .fineprint p span {display:inline}
 }
 @media (max-width:740px) {
   :root {--gutter:6vw;--wrap:min(570px,100% - 2 * var(--gutter))}
@@ -436,11 +443,11 @@ html:not(.enhanced) .browse-controls.requires-js {display:none}
   .invite img {width:100%;max-width:410px;margin:0 auto}
   .invite .display {font-size:clamp(41px,10vw,58px)}
   .invite .button {font-size:15px;min-height:48px}
-  .fineprint {flex-wrap:wrap;gap:20px;padding:26px 0 38px}
-  .fineprint .brand {font-size:17px}
-  .fineprint p {order:3;text-align:left;font-size:14px;width:100%;text-wrap:pretty}
-  .fineprint p span {display:inline}
-  .fineprint .inline {font-size:14px}
+  .fineprint {padding:26px 0 38px}
+  .fineprint .brand {font-size:clamp(14px,4.1vw,17px)}
+  .fineprint p {text-align:left;text-wrap:pretty}
+  .affiliation {font-size:13px;gap:6px;padding:8px 11px;min-height:44px}
+  .affiliation img {width:68px}
   .page-head {padding-block:32px}
   .page-head .display {font-size:clamp(51px,12vw,72px);margin-top:26px}
   .specific-album .display {font-size:clamp(36px,8vw,56px)}
@@ -463,6 +470,9 @@ html:not(.enhanced) .browse-controls.requires-js {display:none}
   .topbar .brand img {width:7.65vw;margin-right:5px}
   .header-join {font-size:13px;min-height:39px;padding:0 12px}
 }
+@media (max-width:410px) {
+  .affiliation svg {display:none}
+}
 @media (max-width:390px) {
   .hero {padding-top:38px;gap:49px}
   .hero-actions {gap:12px}
@@ -479,7 +489,7 @@ html:not(.enhanced) .browse-controls.requires-js {display:none}
   .activities h3 {font-size:21px}
   .activities article {column-gap:12px}
   .next-copy .details {column-gap:11px}
-  .fineprint {gap:14px}
+  .fineprint {gap:16px 6px}
 }
 @media (max-width:374px) {
   .header-join svg {display:none}
@@ -487,9 +497,9 @@ html:not(.enhanced) .browse-controls.requires-js {display:none}
   .topbar .brand img {width:26px}
   .topbar {gap:4px}
   .header-join {padding-inline:10px}
-  .fineprint .brand {font-size:15px}
-  .fineprint .brand img {width:31px;border-radius:9px}
-  .fineprint .inline {font-size:13px}
+  .fineprint .brand img {width:28px;margin-right:5px;border-radius:9px}
+  .affiliation {font-size:12px;padding-inline:8px}
+  .affiliation img {width:60px}
   .feature {padding-inline:18px}
   .section-heading h2 {font-size:28px}
 }

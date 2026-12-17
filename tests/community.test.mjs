@@ -44,6 +44,16 @@ test('the name, organiser disclosure and social metadata identify an independent
   assert.ok(listing.includes('aren’t official OpenAI events'));
 });
 
+test('every footer links the community to 65labs alongside the organiser disclosure', () => {
+  for (const path of [...routes, '/404/']) {
+    const footer = render(path, launch).match(/<footer\b[\s\S]*?<\/footer>/)[0];
+    assert.match(footer, /href="https:\/\/www\.65labs\.org\/" target="_blank" rel="noopener noreferrer">Part of <img src="\/art\/65labs\.webp" alt="65labs"/);
+    assert.ok(footer.includes('community-organised and led by Codex Ambassadors'));
+    assert.ok(footer.includes('not an official OpenAI event organiser'));
+  }
+  assert.ok(render('/', launch).includes('href="https://openai.com/codex/"'));
+});
+
 test('a first-time visitor can learn about the group and join via Luma', () => {
   const html = render('/', launch);
   assert.ok(html.includes('Who we are'));

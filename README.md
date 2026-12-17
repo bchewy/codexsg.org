@@ -4,7 +4,7 @@
 
 [![Codex Community Singapore at SGInnovate](public/community.jpg)](https://codexsg.org/)
 
-Codex Community Singapore is an independent group led by Codex Ambassadors and local volunteers. The group organises its own events and does not represent OpenAI.
+Codex Community Singapore is part of [65labs](https://www.65labs.org/), Singapore’s AI builder collective. Codex Ambassadors and local volunteers organise our events independently. We do not represent OpenAI.
 
 The public community site at [codexsg.org](https://codexsg.org/) runs on the standalone Cloudflare Worker `codexsg-community`. The `www` hostname redirects pages to the main site. The hackathon portal and Luma attendee sync run separately. This Worker has no access to registrations, login credentials or databases.
 
@@ -56,4 +56,4 @@ Use a local Wrangler login with permission to publish this Worker and its two cu
 
 Verify the [home page](https://codexsg.org/), [events](https://codexsg.org/events/), [photos](https://codexsg.org/photos/) and the `www` redirect after release. Check mobile navigation, the upcoming Luma link, album filters, arrow key navigation and Escape in the photo viewer.
 
-The font licences are in `public/fonts/`. Community photos and artwork remain with their respective owners.
+The font licences are in `public/fonts/`. The [65labs wordmark](https://www.65labs.org/) belongs to 65labs. Community photos and artwork remain with their respective owners.

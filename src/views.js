@@ -106,7 +106,7 @@ function about() {
     <div class="about-head">
       <h2 class="display">Who we are${heart}</h2>
       <div class="prose">
-        <p>Our <a class="text-link" href="/events/#first">first meetup</a> was in March 2026. Most months, we get together in Singapore to trade tips, try new ideas and see what people have built with OpenAI Codex.</p>
+        <p>Our <a class="text-link" href="/events/#first">first meetup</a> was in March 2026. Most months, we get together in Singapore to trade tips, try new ideas and see what people have built with <a class="text-link" href="https://openai.com/codex/" ${ext}>OpenAI Codex</a>.</p>
         <p><a class="text-link" href="${ambassadors}" ${ext}>Codex Ambassadors</a> Brian Chew, Zane Chee and Sherry Jiang host our meetups with a team of local volunteers. You’re welcome even if you’ve never written a line of code.</p>
       </div>
     </div>
@@ -159,7 +159,7 @@ function footer() {
     </div>
     <div class="fineprint">${wordmark()}
       <p>Our events are community-organised and led by Codex Ambassadors. <span>We’re not an official OpenAI event organiser.</span></p>
-      <a href="https://openai.com/codex/" class="inline" ${ext}>About Codex ${icon('out',16)}</a>
+      <a class="affiliation" href="https://www.65labs.org/" ${ext}>Part of <img src="/art/65labs.webp" alt="65labs" width="80" height="30" loading="lazy"> ${icon('out',16)}</a>
     </div>
   </div></footer>`;
 }
