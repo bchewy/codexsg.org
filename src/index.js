@@ -4,6 +4,8 @@ import { wrappedPath } from './wrapped.js';
 
 const headers = {
   'Content-Type': 'text/html; charset=utf-8',
+  // GitHub builds include the public commit prefix for release verification.
+  ...(typeof SITE_REVISION === 'string' ? { 'X-Site-Revision': SITE_REVISION } : {}),
   // Keep the HTML free of automatic third-party script injection at the edge.
   'Cache-Control': 'public, no-transform, max-age=0, must-revalidate',
   'Referrer-Policy': 'strict-origin-when-cross-origin',

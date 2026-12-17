@@ -43,17 +43,26 @@ The event counts and photo total use the completed 2026 archive. The dated stori
 
 Run `npm run check` for the Node tests and a local Wrangler dry run. Check the changed pages at phone and desktop widths. Please keep private invites, attendee records, personal contact details, unprocessed photos and credentials out of commits and issue reports. Files placed under `public/` are served directly by Cloudflare.
 
-## Publish the site
+## Publish through GitHub
 
-The site is hosted on Cloudflare Workers. Publishing requires a maintainer with deployment access. Pushing to GitHub alone does not publish changes to the live site.
+1. Open a pull request against `main`. [Community site](https://github.com/bchewy/codexsg.org/actions/workflows/site.yml) runs the tests and packages a Worker version without production credentials.
+2. Merge the change. Every push to `main` runs the checks again and publishes the tested commit to [codexsg.org](https://codexsg.org/) when they pass. To redeploy the current commit, choose **Actions → Community site → Run workflow → main**.
+3. Check the workflow’s deployment result. The release verifies the Git revision on the homepage, the stylesheet and the `www` redirect. For visual changes, also try the affected pages on a phone.
 
-```sh
-npm run check
-npm run deploy -- --message "Community site $(git rev-parse --short HEAD)" --tag "site-$(git rev-parse --short HEAD)"
-```
+The release uploads a version without traffic, checks for unexpected bindings and confirms that `main` and the active Worker version have stayed put. It then switches traffic to the uploaded version. Domain mappings, DNS, the hackathon portal and the attendee sync are managed separately.
 
-Use a local Wrangler login with permission to publish this Worker and its two custom domains. Confirm the Worker name and domain list in `wrangler.jsonc` before deploying. If a domain conflict appears, check the current mapping before proceeding.
+### Production credentials
 
-Verify the [home page](https://codexsg.org/), [events](https://codexsg.org/events/), [photos](https://codexsg.org/photos/) and the `www` redirect after release. Check mobile navigation, the upcoming Luma link, album filters, arrow key navigation and Escape in the photo viewer.
+Restrict the GitHub `production` environment to the `main` branch. Store `CLOUDFLARE_ACCOUNT_ID` and `CLOUDFLARE_API_TOKEN` as environment secrets. Use an [account-owned token](https://developers.cloudflare.com/workers/authorization/) with **Specified Workers → codexsg-community → Individual Workers Editor**. Leave out account-wide access, DNS, routes and databases. Contributors can publish through GitHub without their own Cloudflare login.
+
+Review changes to the workflow, release script and dependency lockfile carefully. Anyone who can change code on `main` can affect production. To rotate the token, update the environment secret, run the workflow on `main`, verify the site, then revoke the old token.
+
+During setup or maintenance, set the repository Actions variable `PAUSE_SITE_DEPLOYS` to `true` to keep tests running while skipping publication. Delete the variable and run the workflow on `main` to resume.
+
+### Recovery
+
+If a release fails, check the active version in **Workers & Pages → codexsg-community → Deployments**. If the faulty version is live, roll back to the previous version recorded in the deployment log. Revert or fix the change on `main` before the next release.
+
+Reserve `npm run deploy` for a manual release by the Cloudflare owner. It uses the custom domains in `wrangler.jsonc` and requires broader permissions than the GitHub workflow.
 
 The font licences are in `public/fonts/`. The [65labs wordmark](https://www.65labs.org/) belongs to 65labs. Community photos and artwork remain with their respective owners.
