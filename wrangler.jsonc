@@ -1,0 +1,18 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "codexsg-community",
+  "main": "src/index.js",
+  "dev": { "host": "localhost" },
+  "compatibility_date": "2026-09-15",
+  "workers_dev": false,
+  "preview_urls": false,
+  "assets": {
+    "directory": "public",
+    "html_handling": "none",
+    "not_found_handling": "none"
+  },
+  "routes": [
+    { "pattern": "codexsg.org", "custom_domain": true },
+    { "pattern": "www.codexsg.org", "custom_domain": true }
+  ]
+}

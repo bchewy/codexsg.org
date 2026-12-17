@@ -1,0 +1,317 @@
+/* Each chapter also works as its own block if scripts are off. */
+[data-scene="cover"] {--bg:#2349ea;--fg:#fffaf1;--accent:#e5ff68}
+[data-scene="march"] {--bg:#ff9dca;--fg:#181622;--accent:#2330ab}
+[data-scene="calendar"] {--bg:#e3fc74;--fg:#16151f;--accent:#1d3bc3}
+[data-scene="september"] {--bg:#171720;--fg:#fffaf1;--accent:#ff97c8}
+[data-scene="demos"] {--bg:#3931ae;--fg:#fffaf1;--accent:#f9df5d}
+[data-scene="photos"] {--bg:#ffd05b;--fg:#19171b;--accent:#213bb9}
+[data-scene="thanks"] {--bg:#193ed9;--fg:#fffaf1;--accent:#e5ff68}
+
+.year {
+  --head:88px;--stage:min(88vw,1250px);--paper-white:#fffaf1;
+  position:relative;isolation:isolate;overflow:hidden;background:var(--bg);color:var(--fg);
+}
+.year::before,.chapter::before {
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:url(/art/paper.png);mix-blend-mode:overlay;opacity:.16;
+}
+.year::after {
+  content:"";position:absolute;z-index:-1;inset:0;pointer-events:none;opacity:0;
+  background:url(/art/celebrate.svg) -4vw 69px / min(17vw,250px) auto no-repeat;
+}
+.year[data-scene="cover"]::after {opacity:1}
+.year :focus-visible {outline:3px solid var(--fg);outline-offset:4px}
+.year-bar,.year-controls {display:none}
+.year.ready {display:flex;flex-direction:column;min-height:min(100vh - var(--head),1060px);min-height:min(100svh - var(--head),1060px)}
+.ready .year-bar,.ready .year-controls {
+  position:relative;z-index:2;display:flex;align-items:center;justify-content:center;
+  width:var(--stage);margin-inline:auto;
+}
+.ready .year-bar {gap:28px;padding-block:clamp(14px,2.5vh,28px) 8px}
+.year-count {font-size:14px;font-weight:660;letter-spacing:.04em;font-variant-numeric:tabular-nums;min-width:81px}
+.year-steps {display:flex;margin-inline:auto;gap:5px;width:min(52%,530px)}
+.year-steps button {flex:1;position:relative;min-height:44px}
+.year-steps button::after {content:"";height:5px;border-radius:6px;display:block;background:currentColor;opacity:.29}
+.year-steps .seen::after {opacity:.68}
+.year-steps [aria-current]::after {opacity:1;background:var(--accent)}
+.year-share,.ready .year-shuffle,.year-link,.year-controls button {
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  font-size:16px;font-weight:700;letter-spacing:-.02em;line-height:1.2;min-height:44px;
+}
+.year-share {font-size:15px;min-width:81px;justify-content:end}
+.year-controls {gap:14px;padding-block:10px max(4.5svh,28px)}
+.year-controls button {padding:0 27px;background:var(--fg);color:var(--bg);min-height:56px;border-radius:50px;transition:transform .2s}
+.year-controls .year-prev {border:1.5px solid var(--fg);color:var(--fg);background:transparent;min-width:56px;padding:0}
+.year[data-scene="cover"] .year-next {background:var(--accent);color:#171720;box-shadow:0 4px #151a42}
+.year-next .begin,.year-next .replay,.year-next svg:last-child,
+[data-scene="cover"] .year-next .forward,[data-scene="thanks"] .year-next .forward,
+[data-scene="thanks"] .year-next svg:first-of-type {display:none}
+[data-scene="cover"] .year-next .begin,[data-scene="thanks"] .year-next .replay,
+[data-scene="thanks"] .year-next svg:last-child {display:block}
+.year-next {gap:15px}
+.share-info {
+  position:absolute;z-index:3;top:78px;right:max(5vw,(100% - 1250px)/2);background:white;
+  color:var(--ink);min-width:200px;max-width:90vw;padding:12px 51px 12px 18px;
+  border-radius:14px;box-shadow:0 8px 20px #15152740;font-size:15px;font-weight:600;
+}
+.share-info button {width:44px;height:44px;display:grid;place-items:center;position:absolute;right:1px;top:2px}
+.share-info input {display:block;font:400 16px/1.5 'DM Sans',sans-serif;max-width:100%;margin:8px 0 4px;width:280px}
+.share-info :focus-visible {outline-color:#2253ed;outline-offset:1px}
+
+.year-panels {touch-action:pan-y pinch-zoom;display:grid;flex:1}
+.chapter {display:grid;align-items:center;background:var(--bg);color:var(--fg);position:relative;isolation:isolate;padding-block:76px}
+.ready .chapter {background:none;padding-block:12px}
+.ready .chapter::before {display:none}
+.chapter-inner {
+  width:var(--stage);margin-inline:auto;display:grid;align-items:center;
+  grid-template-columns:1fr 1fr;gap:6%;position:relative;
+}
+.year-copy {min-width:0;position:relative;z-index:1}
+.year-kicker,.year-face p {font-size:clamp(12px,1.16vw,16px);font-weight:760;letter-spacing:.13em;text-transform:uppercase}
+.year-copy h2 {
+  font:785 clamp(48px,min(6.55vw,11.6svh),99px)/.94 var(--display);
+  margin:21px 0 22px -.045em;letter-spacing:-.052em;text-wrap:balance;
+}
+.year-copy em {color:var(--accent);font-style:normal}
+.year-copy h2 em {display:inline-block}
+.year-copy p:not([class]),.year-copy .year-question {
+  max-width:35ch;font-size:clamp(17px,min(1.6vw,2.9svh),23px);
+  line-height:1.42;letter-spacing:-.022em;font-weight:480;text-wrap:pretty;
+}
+.year-copy .year-question {margin:.7em 0 0;font-family:var(--display);font-weight:690;font-size:clamp(20px,min(2.15vw,3.35svh),30px);line-height:1.22;max-width:29ch}
+.year-link {margin-top:20px}
+.year-link svg {flex:none}
+.year-link {text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:1.5px}
+.year-art {position:relative;width:min(100%,max(52svh,330px),535px);aspect-ratio:1;justify-self:center;isolation:isolate}
+.year-art img {object-fit:cover}
+.print-card,.year-snap {
+  position:absolute;padding:2.3%;color:var(--ink);background:white;
+  box-shadow:1px 2px 3px #16121f33,0 13px 28px #110b2d36;
+  border-radius:3px;isolation:isolate;
+}
+.print-card > img:first-of-type,.year-snap > img:first-child {width:100%;aspect-ratio:1.42;object-fit:cover}
+.print-card figcaption {
+  font:640 clamp(18px,2.1vw,31px)/1.05 var(--hand);padding:4.5% 0 2.2%;
+  text-align:center;color:#201f26;
+}
+.print-card .tape {width:33%;height:9%}
+.year-art .rays,.year-snap .rays {color:var(--accent)}
+.year-flower,.year-mascot,.durian {position:absolute;filter:drop-shadow(1px 3px 2px #18111b44);pointer-events:none}
+
+/* Cover lettering and prints */
+.chapter[data-scene="cover"] .chapter-inner {display:block;width:min(94vw,1480px)}
+.year-cover {position:relative;display:grid;align-items:center;padding-block:clamp(35px,5.4svh,70px)}
+.year-face {text-align:center;position:relative;z-index:1;pointer-events:none}
+.year-face p {font-size:clamp(13px,1.32vw,19px);letter-spacing:.125em}
+.year-face h2 {font:800 clamp(118px,min(18.7vw,32svh),298px)/.96 var(--display);letter-spacing:-.085em}
+.year-face h2 span {display:block;padding-right:.06em;text-shadow:.018em .024em #15184e}
+.year-face h2 em {
+  display:block;position:relative;width:fit-content;margin:-.27em auto 0;
+  transform:rotate(-8deg);font:700 .648em/.95 var(--hand);
+  letter-spacing:-.056em;color:var(--accent);filter:drop-shadow(1px 4px 0 #15184e);
+}
+.year-face .underline {top:95%;width:70%;height:14%;right:-3%}
+.year-snap {width:25.5%;padding:.68%;top:21%}
+.year-snap > img:first-child {aspect-ratio:1.17}
+.snap-left {left:.8%;transform:rotate(-12deg)}
+.snap-right {right:.6%;transform:rotate(10deg);top:31%}
+.snap-right > img:first-child {aspect-ratio:1.32;object-position:55% 58%}
+.year-snap .rays {right:-4%;top:-24%;width:24%;transform:rotate(-5deg)}
+.year-flower {width:37%;left:-11%;bottom:-16%;transform:rotate(6deg)}
+.year-mascot {width:35%;right:-8%;bottom:-24%;transform:rotate(5deg)}
+.first-prints .print-card:first-child {width:65%;left:6%;top:-3%;transform:rotate(-8deg)}
+.first-prints .print-card:first-child img {aspect-ratio:3/4}
+.first-prints .print-card + .print-card {width:51%;right:-2%;bottom:0;transform:rotate(9deg)}
+.first-prints .print-card + .print-card img {aspect-ratio:.9;object-position:50% 61%}
+.first-prints .print-card + .print-card figcaption {font-size:clamp(17px,1.58vw,23px)}
+.first-prints .rays {top:-1%;right:4%;width:19%}
+[data-scene="calendar"] h2 em,[data-scene="photos"] h2 em {
+  font-size:2.05em;display:block;line-height:.86;margin-left:-.02em;letter-spacing:-.075em;
+}
+.year-calendar {
+  transform:rotate(3deg);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));
+  background:#191820;gap:6px;padding:13px;border-radius:6px;box-shadow:4px 8px 0 #15182f33;
+  aspect-ratio:1.04;
+}
+.year-calendar a {position:relative;min-width:0;color:white;isolation:isolate;display:flex;align-items:end}
+.year-calendar img,.year-calendar a::before {position:absolute;inset:0;width:100%;height:100%;z-index:-1}
+.year-calendar a::before {content:"";background:linear-gradient(#14151900 24%,#141519eb);z-index:0}
+.year-calendar span:not(.sr-only) {width:100%;display:flex;align-items:center;justify-content:space-between;color:white;font-size:15px;font-weight:680;padding:5px 8px;position:relative}
+.year-calendar b {display:grid;place-items:center;min-width:1.48em;min-height:1.48em;border-radius:100%;background:var(--bg);color:#171720;font-size:12px;font-weight:750}
+.year-calendar a:focus-visible {outline-color:white;outline-offset:0;z-index:2}
+.year-copy .year-note {font:650 clamp(21px,2.2vw,30px)/1.1 var(--hand);display:flex;gap:12px;align-items:center;margin-top:19px;letter-spacing:0}
+.september-prints .print-card {width:65%;padding:1.65%}
+.september-prints .print-card:nth-child(1) {top:-1%;left:1%;transform:rotate(-9deg)}
+.september-prints .print-card:nth-child(2) {top:17%;right:-2%;transform:rotate(9deg)}
+.september-prints .print-card:nth-child(3) {bottom:-2%;left:5%;transform:rotate(-4deg)}
+.september-prints .print-card > img:first-of-type {aspect-ratio:1.74}
+.september-prints .print-card:first-child figcaption,.first-prints .print-card:first-child figcaption {text-align:left;padding-left:7%}
+.september-prints .print-card:nth-child(2) figcaption {text-align:right;padding-right:6%}
+.september-prints figcaption {font-size:clamp(17px,1.7vw,25px)}
+.september-prints .print-card:nth-child(2) .tape,.september-prints .print-card:nth-child(3) .tape {display:none}
+.demo-print .print-card,.last-print .print-card {width:93%;left:3.5%;top:8%;transform:rotate(7deg)}
+.demo-print .rays {width:18%;top:0;left:-8%;transform:scaleX(-1) rotate(-16deg)}
+.demo-print figcaption {padding-right:14%}
+.durian {width:36%;bottom:-2%;right:-7%;transform:rotate(14deg)}
+.memory-stack {display:grid;align-content:center;justify-items:center;gap:34px}
+.memories {position:relative;width:92%;transform:rotate(3deg);isolation:isolate}
+.memories .print-card {position:relative;padding:2.5%}
+.memories::before,.memories::after {content:"";position:absolute;inset:2% 0;background:#fffaf1;transform:rotate(-11deg);z-index:-1;box-shadow:0 2px 8px #15151b44}
+.memories::after {transform:rotate(-6deg)}
+.ready .year-shuffle {display:inline-flex;border:1.6px solid currentColor;border-radius:30px;padding-inline:18px;font-size:15px}
+.last-print .print-card {transform:rotate(-5deg)}
+.last-print .year-flower {top:-5%;left:78%;width:29%;transform:rotate(9deg)}
+.last-print .doodle-heart {position:absolute;width:21%;bottom:3%;left:-4%;color:var(--accent);transform:rotate(-23deg);filter:drop-shadow(2px 3px 0 var(--ink))}
+
+@media (hover:hover) {
+  .year-steps button:hover::after {opacity:1;transform:scaleY(1.5)}
+  .year-share:hover {text-decoration:underline;text-underline-offset:4px}
+  .year-controls button:hover,.year-shuffle:hover {transform:translateY(-3px)}
+  .year-calendar a:hover {z-index:2;transform:scale(1.08);box-shadow:0 0 0 2px white}
+  .year-link:hover {color:var(--accent)}
+}
+@media (prefers-reduced-motion:no-preference) {
+  .ready .chapter:not([hidden]) .year-copy,.ready .chapter:not([hidden]) .year-face {animation:rise-in .45s ease-out both}
+  .ready .year-art,.ready .year-snap,.ready [data-memory]:not([hidden]) {animation:stamp-in .53s cubic-bezier(.18,.78,.21,1.1) both}
+  .ready .snap-right {animation-delay:.08s}
+  .year-calendar a,.year-shuffle {transition:transform .2s}
+  @keyframes rise-in {from {opacity:0;translate:0 18px}}
+  @keyframes stamp-in {from {opacity:0;scale:.86;rotate:-5deg}}
+}
+
+@media (max-width:900px) {
+  .year {--head:79px;--stage:90vw}
+  .year-copy h2 {font-size:6.35vw}
+  .year-copy p:not([class]) {font-size:16px}
+  .year-art {width:min(100%,43vw)}
+  .year-calendar {padding:8px;gap:4px}
+  .year-calendar span:not(.sr-only) {font-size:13px}
+}
+@media (max-width:740px) {
+  .year {--head:72px;--stage:min(89vw,520px)}
+  .year::after {background-size:145px auto;background-position:-82px 54px}
+  .year::before,.chapter::before {opacity:.1}
+  .year-count {display:none}
+  .year-steps {width:auto;flex:1;gap:4px}
+  .year-steps button::after {height:4px}
+  .ready .year-bar {gap:17px;padding:7px 0 0}
+  .year-share {font-size:14px;gap:5px;min-width:0}
+  .year-share svg {width:17px}
+  .year-controls {padding-block:8px max(22px,env(safe-area-inset-bottom));gap:12px}
+  .year-controls button {min-height:48px;padding-inline:22px}
+  .year-controls .year-prev {min-width:48px}
+  .share-info {top:55px}
+  .chapter {padding-block:50px}
+  .ready .chapter {padding-block:9px 12px}
+  .chapter-inner {display:flex;flex-direction:column;gap:clamp(14px,2.8svh,35px)}
+  .year-copy {width:100%;text-align:center}
+  .year-kicker,.year-face p {font-size:clamp(11px,3.2vw,14px);letter-spacing:.095em}
+  .year-copy h2 {font-size:clamp(36px,min(12.5vw,6.35svh),68px);margin:11px 0 13px;line-height:.99}
+  .year-copy p:not([class]),.year-copy .year-question {margin-inline:auto;max-width:38ch;font-size:clamp(15px,min(4.15vw,2.18svh),19px);line-height:1.38;text-wrap:balance}
+  .year-copy .year-question {font-size:clamp(17px,min(5.4vw,2.8svh),23px);line-height:1.19;max-width:29ch;margin-top:7px}
+  .year-link {margin:5px 0 0;font-size:15px;min-height:38px}
+  .year-art {width:min(72vw,max(32svh,175px),345px)}
+  .year-cover {padding:0;gap:clamp(36px,6svh,70px);align-content:center}
+  .year-face h2 {font-size:min(36vw,19svh,210px);margin-top:6px}
+  .year-face h2 em {font-size:.7em}
+  .cover-shots {width:min(87vw,52svh,490px);aspect-ratio:1.64;position:relative;margin-inline:auto}
+  .year-snap {width:55%;padding:1.4%}
+  .snap-left {top:3%;left:1%}
+  .snap-right {top:19%;right:1%}
+  .year-flower {left:-8%;bottom:-18%;width:36%}
+  .year-mascot {right:-6%;width:33%}
+  .print-card figcaption {font-size:clamp(16px,4.8vw,22px)}
+  .first-prints .print-card+.print-card figcaption,.september-prints figcaption {font-size:clamp(13px,3.6vw,19px)}
+  .first-prints {width:min(68vw,max(32svh,166px),318px)}
+  [data-scene="calendar"] h2 em,[data-scene="photos"] h2 em {font-size:1.48em;display:inline}
+  .year-calendar {width:min(85vw,42svh,425px);grid-template-columns:repeat(3,1fr);aspect-ratio:1.16;transform:rotate(1.5deg)}
+  .year-copy .year-note {justify-content:center;font-size:21px;margin-top:9px}
+  .year-note svg {transform:rotate(90deg);width:16px}
+  [data-scene="september"] h2 br {display:none}
+  .september-prints {width:min(70vw,max(34svh,176px),360px)}
+  .demo-print,.last-print {width:min(81vw,max(35svh,200px),370px)}
+  .memory-stack {width:min(79vw,max(37svh,210px),380px);gap:26px}
+  .ready .year-shuffle {min-height:41px;font-size:14px}
+}
+@media (max-width:445px) {
+  .year {--head:69px}
+}
+@media (max-width:740px) and (max-height:690px) {
+  .ready .year-bar {padding:1px 0}
+  .year-controls {padding:5px 0 15px}
+  .chapter-inner {gap:8px}
+  .year-copy h2 {font-size:clamp(33px,5.95svh,42px);margin:6px 0 8px}
+  .year-copy p:not([class]) {font-size:14.5px;line-height:1.3}
+  .year-copy .year-note {font-size:18px;margin-top:4px}
+  .year-calendar {width:min(85vw,38svh);aspect-ratio:1.22;gap:3px;padding:6px}
+  .year-calendar span:not(.sr-only) {padding:2px 5px;font-size:12px}
+  .year-link {margin-top:2px;min-height:33px;font-size:14px}
+  .year-art:not(.year-calendar) {width:min(73vw,29svh)}
+  .year-art.memory-stack {width:min(76vw,32svh);gap:16px}
+  .cover-shots {width:min(85vw,47svh)}
+  .year-cover {gap:30px}
+  .year-face h2 {font-size:min(35vw,17svh)}
+  .year::after {display:none}
+  .print-card figcaption {font-size:15px}
+  .september-prints figcaption,.first-prints .print-card+.print-card figcaption {font-size:12px}
+}
+@media (min-width:741px) and (min-height:521px) and (max-height:680px) {
+  .ready .year-bar {padding-block:4px 0}
+  .year-controls {padding-block:4px 16px}
+  .year-controls button {min-height:47px}
+  .year-controls .year-prev {min-width:47px}
+  .year-cover {padding-block:17px}
+  .year-face h2 {font-size:min(18vw,30svh)}
+  .year-art {width:min(100%,50svh)}
+  .year-copy h2 {font-size:min(6.35vw,11svh);margin-block:11px}
+  .year-link {margin-top:8px}
+  .memory-stack {gap:18px}
+}
+@media (max-height:520px) and (orientation:landscape) {
+  .year {--stage:90vw}
+  .year.ready {
+    display:grid;grid-template-columns:1fr auto;grid-template-rows:auto 1fr;
+    column-gap:20px;justify-content:center;padding-inline:5vw;
+  }
+  .year::after,.year-count {display:none}
+  .ready .year-bar,.ready .year-controls {padding:7px 0;width:100%;gap:12px}
+  .year-steps {width:auto;flex:1}
+  .year-controls {grid-area:1/2}
+  .year-panels {grid-area:2/1/3/-1}
+  .ready .chapter {padding-block:4px 14px}
+  .year-controls button {min-height:43px;font-size:15px;padding-inline:17px}
+  .year-controls .year-prev {min-width:43px}
+  .year-cover {padding-block:5px 12px}
+  .year-face h2 {font-size:min(19vw,calc(54svh - 80px));margin-top:0}
+  .chapter[data-scene="cover"] .chapter-inner {width:var(--stage)}
+  .cover-shots {position:absolute;width:100%;height:100%}
+  .year-snap {width:min(23%,41svh);padding:.6%}
+  .snap-left {top:9%}
+  .snap-right {top:19%}
+  .chapter-inner {display:grid;grid-template-columns:1.2fr 1fr;gap:4%}
+  .year-kicker,.year-face p {font-size:11px}
+  .year-copy {text-align:left}
+  .year-copy h2 {font-size:clamp(28px,5.2vw,47px);margin:6px 0}
+  .year-copy p:not([class]),.year-copy .year-question {font-size:14px;max-width:42ch;margin-inline:0}
+  .year-copy .year-question {font-size:16px}
+  .year-link {font-size:14px;min-height:34px;margin-top:4px}
+  .year-art,.year .year-art:not(.year-calendar) {width:min(90%,max(45svh,100svh - 194px))}
+  .year .year-art.memory-stack:not(.year-calendar) {width:min(80%,46svh);gap:14px}
+  .year-calendar {width:min(100%,64svh);aspect-ratio:1.25}
+  .year-copy .year-note {justify-content:start}
+  .year-note svg {transform:none}
+  .print-card figcaption {font-size:14px}
+  .first-prints .print-card+.print-card figcaption {font-size:12px}
+  .year-shuffle {padding-inline:10px;font-size:13px}
+  [data-scene="calendar"] h2 em,[data-scene="photos"] h2 em {display:inline;font-size:1.3em}
+}
+@media (max-height:360px) and (orientation:landscape) {
+  .chapter-inner {grid-template-columns:1.5fr 1fr}
+  .year-copy h2 {font-size:26px;margin-block:4px}
+  .year-copy p:not([class]) {line-height:1.25}
+  .year-link {margin-top:0}
+  .year-copy p:not([class]),.year-copy .year-question {text-wrap:pretty}
+  .year-calendar {padding:4px;gap:3px}
+  .year .year-art.memory-stack:not(.year-calendar) {width:42svh}
+  .ready .year-shuffle {min-height:34px;padding-inline:8px;gap:4px;font-size:12px}
+}

@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 116 88">
+  <defs>
+    <path id="star" d="m0-2.3.52 1.66 1.84-.04L.91.4l.48 1.73L0 1.1l-1.39 1.03L-.91.4-2.36-.68l1.84.04Z" fill="white"/>
+    <clipPath id="wave"><path d="M9 13C37-6 65 25 103 11l-1 59C62 84 42 50 9 71Z"/></clipPath>
+  </defs>
+  <path fill="#fff" stroke="#fff" stroke-linejoin="round" stroke-width="10" d="M9 13C37-6 65 25 103 11l-1 59C62 84 42 50 9 71Z"/>
+  <g clip-path="url(#wave)">
+    <path fill="#fff" d="M3 2h108v82H3Z"/>
+    <path fill="#ef3340" d="M4 46C37 21 68 60 108 40L111 2H3Z"/>
+    <path fill="white" d="M27 11.6a10.9 10.9 0 1 0 .4 20.9 11.65 11.65 0 0 1-.4-20.9Z"/>
+    <use href="#star" x="30" y="15.9"/><use href="#star" x="36" y="20.7"/><use href="#star" x="24.6" y="20.2"/><use href="#star" x="26.7" y="26.7"/><use href="#star" x="33.5" y="27.1"/>
+  </g>
+</svg>

@@ -1,0 +1,25 @@
+# Local development and Cloudflare state
+node_modules/
+.wrangler/
+.dev.vars*
+.env*
+.npmrc
+*.local
+*.log
+.DS_Store
+
+# Credentials and local databases
+*.pem
+*.key
+*.p12
+*.pfx
+*.sqlite*
+*.db
+*.sql
+
+# Private source images, exports and working copies
+/work/
+/originals/
+/exports/
+*.csv
+*.zip

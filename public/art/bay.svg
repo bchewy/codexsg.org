@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 540 255" fill="none" stroke="#fff" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.7">
+  <!-- Cloud, stars and a paper plane -->
+  <path d="M36 86h72c8-7-2-15-12-13-4-25-39-25-44-1-11-5-20 5-16 14Zm16 9h24m6 0h10M351 60h44q6-9-8-9c0-16-23-18-25 0q-14-2-11 9Z"/>
+  <path d="M21 130l2.5-8L27 130l8 3-8 2-4 10-2-10-8-3zm266-104 3-10 3 10 10 3-10 3-3 10-3-10-10-3zm219 65 2-7 3 7 7 2-7 3-2 7-3-7-7-3z" stroke-width="2" fill="#fff"/>
+  <path d="m412 21 68-14-33 35-5-14-15 7 3-9zM430 26l50-19-38 21m-15 7 14-7" transform="rotate(-7 455 26)"/>
+  <path d="M415 38q-29 32-70-1c-18-14-33-7-29 6s24 9 16-11q-10-26-41-26" stroke-dasharray="4 8" stroke-width="1.9"/>
+  <!-- Downtown -->
+  <path d="M29 213v-41h26v41m-21-41v-9h15v9m-7-9v-9m13 34h22v25m-14-25v-51l20-17v93m0-51h14v51m-8-51v-42l16-13 17 13v93m0-45h15m-1-49v93m-7-44v-45l25-23 22 24v89m-22-110v109m-14-140V55m-8 8h16"/>
+  <path d="M37 181v24m8-24v24m25-64v36m7-43v42m21-52v28m8-34v35m8-28v25m-8 13v41m7-41v41m-47-7v9m80-81v30m17-33v23m6-16v16" stroke-width="1.9"/>
+  <!-- Marina Bay Sands -->
+  <path d="M178 213q12-60 21-132m-8 132q12-61 15-131m29 131-7-128m-20 128q10-64 10-127m31 127 17-127m-4 127 11-127m19 127-4-128m-8 128-1-127m31 127q14-65 16-130m-3 130 11-130m16 130-6-131"/>
+  <path d="M176 62q102 7 187-4-9 21-28 23-71 13-142-2-12-4-17-17Zm8 8q66 11 170-3M212 63l2-6 11 1 2 6m30-1-1-8q9-5 19-1l1 9m29-1v-6l12-1 2 6"/>
+  <path d="M213 95h11m-11 8h12m-13 8h13m-14 9h14m-16 9h16m-16 9h16m-17 9h18m-20 10h20m-21 10h22m-23 11h24m46-78h11m-12 9h12m-13 9h13m-13 9h13m-14 9h14m-14 10h14m-15 10h15m-16 10h16m-16 10h16m48-78h11m-12 10h12m-13 10h13m-14 10h14m-14 11h15m-16 11h16m-17 11h17" stroke-width="1.7"/>
+  <!-- Flyer and capsules -->
+  <g transform="translate(434 138)">
+    <circle r="61"/><circle r="53" stroke-width="1.9"/><circle r="6" fill="#fff"/>
+    <path d="M0-53V53M-53 0H53M-37-37l74 74m0-74-74 74M-20-49l40 98m29-69-98 40M20-49l-40 98m-29-69 98 40" stroke-width="1.1"/>
+    <path d="M-22 75 0 4l22 71m-34 0L0 28l13 47" fill="#2154f3"/>
+    <g fill="#2154f3" stroke-width="2.3">
+      <rect x="-6" y="-65" width="12" height="8" rx="3"/>
+      <rect x="-6" y="-65" width="12" height="8" rx="3" transform="rotate(30)"/>
+      <rect x="-6" y="-65" width="12" height="8" rx="3" transform="rotate(60)"/>
+      <rect x="-6" y="-65" width="12" height="8" rx="3" transform="rotate(90)"/>
+      <rect x="-6" y="-65" width="12" height="8" rx="3" transform="rotate(120)"/>
+      <rect x="-6" y="-65" width="12" height="8" rx="3" transform="rotate(150)"/>
+      <rect x="-6" y="-65" width="12" height="8" rx="3" transform="rotate(180)"/>
+      <rect x="-6" y="-65" width="12" height="8" rx="3" transform="rotate(210)"/>
+      <rect x="-6" y="-65" width="12" height="8" rx="3" transform="rotate(240)"/>
+      <rect x="-6" y="-65" width="12" height="8" rx="3" transform="rotate(270)"/>
+      <rect x="-6" y="-65" width="12" height="8" rx="3" transform="rotate(300)"/>
+      <rect x="-6" y="-65" width="12" height="8" rx="3" transform="rotate(330)"/>
+    </g>
+  </g>
+  <!-- ArtScience Museum and waterfront -->
+  <path fill="#2154f3" d="M299 213v-11q-23-4-34-32 17 3 26 8-8-14-10-30 18 6 33 22l8-22 10 21 16-11-3 20q15-8 28-8-6 21-31 32v11Z"/>
+  <path d="M292 178q10 17 27 23-10-15-6-31m19 0q2 17-12 31 18-6 25-23m-46 24h43"/>
+  <path d="M8 213h508m-478 9h110m19 0h19m53 0h40m137 0h106m-320 8h25m18 0h103m14 0h16m-278 6h30m14 0h19m168 4h67m26 0h48m-250 4h59m-171 4h10m40 0h19m213-17h40" stroke-width="2.6"/>
+  <path d="M504 212c-2-23-2-30 5-41m7 41q-9-19-6-40m-20 12q9-23 20-12-7-21-20-17m20 17q-1-24 10-31m-10 31q8-17 24-13m-24 13q16-3 20 16"/>
+</svg>
