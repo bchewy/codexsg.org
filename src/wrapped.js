@@ -14,7 +14,7 @@ export function announcement() {
 
 const names = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
 const monthPicks = [
-  'january-room', 'february-hack', 'openclaw-room', 'second-meetup', 'emergency-hacks', 'roundtable-talk',
+  'january-room', 'february-hack', 'openclaw-room', 'second-meetup', 'emergency-hacks', 'roundtable-group',
   'build-clap', 'august-mic', 'astra-team', 'rover', 'worlds', 'smu',
 ];
 
@@ -109,7 +109,7 @@ function demos() {
   </div>`;
 }
 
-const highlights = ['friends','racing','openclaw-group','august-blocks','astra-friends','ducks','slice','worlds','sites-share','rover','august-camera','april-selfie'];
+const highlights = ['friends','racing','openclaw-group','august-blocks','astra-friends','ducks','slice','roundtable-question','sites-share','rover','august-camera','april-selfie'];
 
 function roll(events) {
   const count = events.reduce((n,e) => n+(photosByEvent.get(e.id)?.length ?? 0), 0);

@@ -441,6 +441,7 @@ html:not(.enhanced) .browse-controls.requires-js {display:none}
   .section-heading .button {font-size:14px;gap:6px;padding-inline:14px;min-height:42px}
   .photo-grid {grid-template-columns:1fr 1fr;gap:11px}
   .snapshot {border-radius:10px;aspect-ratio:1.13}
+  .wide-cover .snapshot:first-child {grid-column:1/-1;aspect-ratio:1.6}
   .faq p {margin-top:13px}
   .answers {width:100%;margin-top:6px}
   .answers summary {padding:20px 0;gap:18px}

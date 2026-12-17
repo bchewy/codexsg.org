@@ -228,7 +228,7 @@ test('the first four community meetups have numbered albums on the correct dates
   const meetups = [
     ['openclaw', '2026-03-19', 8],
     ['meetup-2', '2026-04-27', 13],
-    ['roundtable', '2026-06-26', 2],
+    ['roundtable', '2026-06-26', 15],
     ['meetup-4', '2026-08-21', 9],
   ];
   for (const [i, [id, date, minimum]] of meetups.entries()) {
@@ -260,9 +260,20 @@ test('March keeps the Singtel event separate from the OpenClaw album', () => {
   assert.doesNotMatch(singtel, /Meetup #1|\/photos\/openclaw\//);
 });
 
+test('the June roundtable opens with the group photo and appears in Wrapped', () => {
+  const album = render('/photos/roundtable/', launch);
+  const cover = photosByEvent.get('roundtable')[0];
+  assert.equal(cover.slug, 'roundtable-group');
+  assert.equal(events.find(e => e.id === 'roundtable').cover, cover.slug);
+  assert.ok(album.includes(`data-view="${cover.slug}"`));
+  const wrapped = render(wrappedPath, launch);
+  assert.match(wrapped, /month=2026-06#past-title">\s*<img src="\/photos\/roundtable-group-640\.webp"/);
+  assert.match(wrapped, /data-memory[^>]*>\s*<img src="\/photos\/roundtable-question-640\.webp"/);
+});
+
 test('each album serves just its own photos, with captions and full-size fallbacks', () => {
   assert.equal(photoBySlug.size, photos.length);
-  assert.ok(photos.length >= 118);
+  assert.ok(photos.length >= 131);
   const index = render('/photos/albums/',launch);
   assert.equal(index.match(/class="album-card"/g)?.length,albums.length);
   for (const a of albums) {
@@ -283,7 +294,14 @@ test('each album serves just its own photos, with captions and full-size fallbac
     for (const width of p.widths) {
       const file = readFileSync(asset(`/photos/${p.slug}-${width}.webp`));
       assert.equal(file.toString('ascii',8,12),'WEBP');
-      assert.ok(!file.includes('Exif\0\0'));
+      // WebP can store a raw TIFF header inside EXIF, without an "Exif" prefix.
+      for (let offset = 12; offset < file.length;) {
+        const chunk = file.toString('ascii', offset, offset + 4);
+        assert.ok(!['EXIF','XMP '].includes(chunk), `${p.slug}-${width} contains ${chunk} metadata`);
+        const size = file.readUInt32LE(offset + 4);
+        offset += 8 + size + (size % 2);
+        assert.ok(offset <= file.length, `Truncated WebP chunk in ${p.slug}-${width}`);
+      }
     }
   }
   const referenced = photos.flatMap(p => p.widths.map(w => `${p.slug}-${w}.webp`));
