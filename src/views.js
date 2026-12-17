@@ -279,11 +279,16 @@ function albumPage(active, index) {
   const visible = active ? photosByEvent.get(active.id) : cameraRoll(events);
   const landscapeFirst = active && visible[0].widths[0] > visible[0].height;
   const pair = landscapeFirst && visible.length === 2 && visible[1].widths[0] < visible[1].height;
-  // On phones, a landscape cover can fill the first row and leave an even number of thumbnails.
-  const wideCover = landscapeFirst && visible.length % 2 === 1;
-  const photoSizes = i => pair
-    ? '(max-width: 600px) 90vw, (max-width: 1400px) 56vw, 780px'
-    : `(max-width: 740px) ${wideCover && i === 0 ? 90 : 47}vw, (max-width: 1350px) 32vw, 405px`;
+  // On phones, leave an even number of tiles between the two wide roundtable shots.
+  const wideLast = active?.id === 'roundtable' && visible.length % 2 === 0;
+  const wideCover = landscapeFirst && (wideLast || visible.length % 2 === 1);
+  function thumbnail(photo, i) {
+    const wide = (wideCover && i === 0) || (wideLast && i === visible.length - 1);
+    const sizes = pair
+      ? '(max-width: 600px) 90vw, (max-width: 1400px) 56vw, 780px'
+      : `(max-width: 740px) ${wide ? 90 : 47}vw, (max-width: 1350px) 32vw, 405px`;
+    return galleryLink(photo, sizes, i === 0, wide ? 'snapshot wide' : 'snapshot');
+  }
   const photographed = events.filter(event => photosByEvent.has(event.id));
   const records = index ? albums : photographed;
   const label = index ? 'album' : 'photo';
@@ -307,8 +312,8 @@ function albumPage(active, index) {
           <span class="sr-only" aria-live="polite" data-result-count>${total} ${label}s</span>
         </div>`}
       ${index ? `<div class="event-grid" data-results>${albums.map(albumCard).join('')}</div>`
-        : `<div class="photo-grid${pair ? ' photo-pair' : wideCover ? ' wide-cover' : ''}" data-gallery data-results>
-          ${visible.map((p,i) => galleryLink(p, photoSizes(i), i===0)).join('')}
+        : `<div class="photo-grid${pair ? ' photo-pair' : ''}" data-gallery data-results>
+          ${visible.map(thumbnail).join('')}
         </div>`}
       <div class="gallery-end"><a class="inline" href="#main">Back to top ${icon('up',17)}</a></div>
     </section>`;

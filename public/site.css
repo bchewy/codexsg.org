@@ -182,6 +182,10 @@ img {max-width:100%;height:auto}
 .section-heading {display:flex;align-items:center;justify-content:space-between;gap:15px;margin-bottom:40px}
 .photo-grid {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(13px,1.55vw,24px)}
 .snapshot,.cover {border-radius:15px;aspect-ratio:1.35;cursor:zoom-in}
+/* Keep the speakers in frame when the grid crops their slides. */
+[data-view="roundtable-diagram"] img,[data-view="roundtable-applied"] img {object-position:80% center}
+[data-view="roundtable-factory"] img {object-position:20% center}
+[data-view="roundtable-laptop"] img {object-position:center 15%}
 /* Give a landscape and portrait pair equal height without cutting off either photo. */
 .photo-grid.photo-pair {grid-template-columns:minmax(0,16fr) minmax(0,9fr)}
 .photo-pair .snapshot:first-child {aspect-ratio:4/3}
@@ -448,7 +452,7 @@ html:not(.enhanced) .browse-controls.requires-js {display:none}
   .section-heading .button {font-size:14px;gap:6px;padding-inline:14px;min-height:42px}
   .photo-grid {grid-template-columns:1fr 1fr;gap:11px}
   .snapshot {border-radius:10px;aspect-ratio:1.13}
-  .wide-cover .snapshot:first-child {grid-column:1/-1;aspect-ratio:1.6}
+  .snapshot.wide {grid-column:1/-1;aspect-ratio:1.6}
   .faq p {margin-top:13px}
   .answers {width:100%;margin-top:6px}
   .answers summary {padding:20px 0;gap:18px}
