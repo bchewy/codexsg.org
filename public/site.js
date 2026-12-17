@@ -70,7 +70,7 @@ menu.addEventListener('click', event => {
 });
 window.matchMedia('(max-width: 740px)').addEventListener('change', () => setMenu(false));
 document.addEventListener('click', event => {
-  if (!menu.contains(event.target)) setMenu(false);
+  if (!menu.contains(event.target) && !event.target.closest(".appearance")) setMenu(false);
 });
 document.addEventListener('focusin', event => {
   if (!header.contains(event.target)) setMenu(false);

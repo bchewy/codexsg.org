@@ -29,7 +29,15 @@ function header(path, next) {
       <div class="wrap topbar">
         ${wordmark()}
         <nav id="links" aria-label="Main navigation">${routes.map(([name,href]) => `<a href="${href}"${path === href ? ' aria-current="page"' : ''}>${name}</a>`).join('')}</nav>
-        <a class="button dark header-join" href="${next?.url ?? calendar}" aria-label="Join on Luma — ${esc(next?.title ?? 'Codex Community Events')}" ${ext}>Join on Luma ${icon('out',17)}</a>
+        <div class="header-actions">
+          <button id="theme" class="appearance" type="button" hidden>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <g class="light-mode"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></g>
+              <path class="night" d="M21 13A9 9 0 1 1 11 3a8 8 0 0 0 10 10Z"/>
+            </svg>
+          </button>
+          <a class="button dark header-join" href="${next?.url ?? calendar}" aria-label="Join on Luma — ${esc(next?.title ?? 'Codex Community Events')}" ${ext}><span>Join<span class="join-extra"> on Luma</span></span> ${icon('out',17)}</a>
+        </div>
         <button class="round menu-trigger" type="button" aria-expanded="false" aria-controls="links" aria-label="Open menu">${icon('menu',22)}${icon('close',22)}</button>
       </div>
     </header>`;
@@ -368,6 +376,7 @@ ${routes.includes(path) ? `<link rel="canonical" href="${origin}${path}">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="/fonts/bricolage.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
+<script src="/theme.js"></script>
 <link href="/site.css" rel="stylesheet">
 <script type="module" src="/site.js"></script>
 ${recap ? `<link rel="preload" href="/fonts/caveat.woff2" as="font" type="font/woff2" crossorigin>
