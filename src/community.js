@@ -322,7 +322,7 @@ export const eventById = new Map(events.map(event => [event.id, event]));
 
 export const questions = [
   ['What is Codex?', 'Codex is OpenAI’s coding agent. You can describe an idea in plain language and work with it to write, test and improve code. At a meetup, you can watch someone do that live and ask how it works.'],
-  ['Does OpenAI organise your meetups?', 'No. Codex Community Singapore is an independent group run by Codex Ambassadors and local volunteers. Our meetups are community-organised. We also share photos from other organisers’ events under “We joined”.'],
+  ['How is OpenAI involved?', 'Local Codex Ambassadors and volunteers plan and run our events. Through the Codex Ambassador programme, OpenAI reimburses us for eligible expenses at approved events.'],
   ['Do I need to know how to code?', 'No. Our meetups are for anyone who’s curious. You can come just to listen. If you’d like to build something for the first time, a Codex 101 workshop is a good place to start.'],
   ['Can I come on my own?', 'Yes. Say hi to a volunteer when you check in and we’ll introduce you to someone. At our hackathons, we help solo participants find teammates.'],
   ['How do I get a spot?', 'Choose an event and register on Luma. Some venues have limited space, so check your confirmation before travelling. If the location is private, it will appear in your approved registration.'],

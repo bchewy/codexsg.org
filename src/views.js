@@ -47,7 +47,7 @@ function hero() {
   return `<section class="hero wrap" aria-labelledby="intro">
     <div class="intro">
       <h1 id="intro"><span class="first-word">Codex<img class="flag" src="/art/flag.svg" width="99" height="76" alt=""></span> <span class="community">Community</span> <span class="city">Singapore${underline}</span></h1>
-      <p>Join us for meetups, hands-on workshops and hackathons. We’re an independent group led by Codex Ambassadors and local volunteers.</p>
+      <p>We’re a community of builders led by Codex Ambassadors and local volunteers. Join us for meetups, hands-on workshops and hackathons.</p>
       <div class="hero-actions">
         <a class="button primary" href="/events/">${icon('calendar',20)} See events</a>
         <a class="button plain" href="#about">Who we are ${icon('down',18)}</a>
@@ -158,7 +158,7 @@ function footer() {
       <img src="/art/bay.svg" alt="" width="500" height="215" loading="lazy">
     </div>
     <div class="fineprint">${wordmark()}
-      <p>Our events are community-organised and led by Codex Ambassadors. <span>We’re not an official OpenAI event organiser.</span></p>
+      <p>Codex Ambassadors and local volunteers organise our events. <span>OpenAI supports eligible events. We do not represent OpenAI.</span></p>
       <a class="affiliation" href="https://www.65labs.org/" ${ext}>Part of <img src="/art/65labs.webp" alt="65labs" width="80" height="30" loading="lazy"> ${icon('out',16)}</a>
     </div>
   </div></footer>`;
@@ -166,7 +166,7 @@ function footer() {
 function eventPage({upcoming, past}, now) {
   return `<section class="wrap page-head"><a class="inline" href="/">${icon('back',17)} Home</a>
     <h1 class="display">Events</h1>
-    <p>Our meetups, workshops and hackathons are community-organised. They aren’t official OpenAI events.</p>
+    <p>Our meetups, workshops and hackathons are community-organised. OpenAI helps cover eligible costs through its <a class="text-link" href="${ambassadors}#support" ${ext}>Codex Ambassador programme</a>.</p>
   </section>
   <div class="wrap schedule">
     ${upcoming.length ? upcoming.map(event => {
@@ -325,7 +325,7 @@ export function render(path, now = Date.now()) {
   const recap = path === wrappedPath;
   const pageTitle = album?.title ?? ({'/events/':'Events', '/photos/':'Photos', '/photos/albums/':'Photo albums', [wrappedPath]:'2026 Wrapped'}[path] || 'Page not found');
   const title = home ? communityName : `${pageTitle} · ${communityName}`;
-  const description = home ? 'Join Codex Community Singapore, an independent group led by Codex Ambassadors and local volunteers, for meetups, workshops and hackathons.' :
+  const description = home ? 'Join Codex Community Singapore for meetups, hands-on workshops and hackathons led by Codex Ambassadors and local volunteers.' :
     recap ? 'A year in photos with Codex Community Singapore. Revisit our first meetup, our busiest month and the night two AI agents haggled over durian.' :
     path === '/events/' ? 'Find community-organised meetups, workshops and hackathons in Singapore, plus past events our members attended.' :
     album ? `Photos from ${album.title} on ${displayDate(album)}. ${album.role === 'joined' ? 'Members of Codex Community Singapore joined this event.' : 'Our local community helped organise this event.'}` :

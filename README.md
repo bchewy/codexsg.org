@@ -6,7 +6,7 @@
 
 [![Codex Community Singapore at SGInnovate](public/community.jpg)](https://codexsg.org/)
 
-Codex Community Singapore is part of [65labs](https://www.65labs.org/), Singapore’s AI builder collective. Codex Ambassadors and local volunteers organise our events independently. We do not represent OpenAI.
+Codex Community Singapore is part of [65labs](https://www.65labs.org/), Singapore’s AI builder collective. Local Codex Ambassadors and volunteers plan and run our events. Through the [Codex Ambassador programme](https://developers.openai.com/community/codex-ambassadors#support), OpenAI reimburses us for eligible expenses at approved events. We do not represent OpenAI.
 
 The public community site at [codexsg.org](https://codexsg.org/) runs on the standalone Cloudflare Worker `codexsg-community`. The `www` hostname redirects pages to the main site. The hackathon portal and Luma attendee sync run separately. This Worker has no access to registrations, login credentials or databases.
 

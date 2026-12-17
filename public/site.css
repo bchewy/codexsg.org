@@ -186,8 +186,8 @@ img {max-width:100%;height:auto}
 .answers summary::-webkit-details-marker {display:none}
 .answers svg {transition:transform .22s}
 .answers details[open] svg {transform:rotate(45deg)}
-.answers details[open] summary {color:var(--blue)}
-.answers p {margin:-5px 0 25px;max-width:59ch}
+.answers details[open] summary {color:var(--blue);padding-bottom:8px}
+.answers p {margin:10px 0 25px;max-width:59ch}
 .footer {background:var(--blue);color:white}
 .invite {display:grid;align-items:end;grid-template-columns:1.2fr 1fr;gap:4%;padding-top:clamp(64px,6.5vw,100px)}
 .invite .display {font-size:clamp(45px,4.4vw,68px)}
@@ -437,7 +437,7 @@ html:not(.enhanced) .browse-controls.requires-js {display:none}
   .faq p {margin-top:13px}
   .answers {width:100%;margin-top:6px}
   .answers summary {padding:20px 0;gap:18px}
-  .answers p {margin-top:-4px}
+  .answers p {margin-top:8px}
   .invite {display:block;padding-top:58px}
   .invite > div {padding-bottom:34px}
   .invite img {width:100%;max-width:410px;margin:0 auto}

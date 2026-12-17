@@ -25,7 +25,7 @@ test('the public site has no bindings to attendee services', () => {
   }
 });
 
-test('the name, organiser disclosure and social metadata identify an independent community', () => {
+test('the homepage and social metadata introduce the local community', () => {
   assert.equal(communityName, 'Codex Community Singapore');
   for (const path of [...routes, '/404/']) {
     const html = render(path, launch);
@@ -33,23 +33,32 @@ test('the name, organiser disclosure and social metadata identify an independent
     assert.match(html, /<title>[^<]*Codex Community Singapore<\/title>/);
     assert.doesNotMatch(html, /\bCodex (?:Singapore|SG)\b/);
     assert.equal(html.split(`aria-label="${communityName} home"`).length - 1, 2);
-    assert.ok(html.includes('not an official OpenAI event organiser'));
-    assert.ok(html.includes('Codex Ambassadors'));
   }
   const home = render('/', launch);
+  assert.doesNotMatch(home, /independent group/);
   assert.match(home, /Brian Chew, Zane Chee and Sherry Jiang/);
-  assert.match(home, /community-organised/);
-  const listing = render('/events/',launch);
-  assert.ok(listing.indexOf('community-organised') < listing.indexOf('Register on Luma'));
-  assert.ok(listing.includes('aren’t official OpenAI events'));
+  assert.match(home, /community of builders led by Codex Ambassadors and local volunteers/);
+  assert.match(home, /<meta property="og:description" content="[^"]*led by Codex Ambassadors and local volunteers/);
+});
+
+test('the FAQ and event introduction explain the scope of OpenAI support', () => {
+  for (const now of [launch, afterEvents]) {
+    const question = render('/', now).split('<summary>How is OpenAI involved?')[1]?.split('</details>')[0];
+    assert.ok(question?.includes('Local Codex Ambassadors and volunteers plan and run our events.'));
+    assert.ok(question.includes('OpenAI reimburses us for eligible expenses at approved events.'));
+    const intro = render('/events/', now).split('<h1 class="display">Events</h1>')[1].split('</section>')[0];
+    assert.ok(intro.includes('community-organised'));
+    assert.ok(intro.includes('OpenAI helps cover eligible costs'));
+    assert.ok(intro.includes('href="https://developers.openai.com/community/codex-ambassadors#support"'));
+  }
 });
 
 test('every footer links the community to 65labs alongside the organiser disclosure', () => {
   for (const path of [...routes, '/404/']) {
     const footer = render(path, launch).match(/<footer\b[\s\S]*?<\/footer>/)[0];
     assert.match(footer, /href="https:\/\/www\.65labs\.org\/" target="_blank" rel="noopener noreferrer">Part of <img src="\/art\/65labs\.webp" alt="65labs"/);
-    assert.ok(footer.includes('community-organised and led by Codex Ambassadors'));
-    assert.ok(footer.includes('not an official OpenAI event organiser'));
+    assert.ok(footer.includes('Codex Ambassadors and local volunteers organise our events.'));
+    assert.ok(footer.includes('OpenAI supports eligible events. We do not represent OpenAI.'));
   }
   assert.ok(render('/', launch).includes('href="https://openai.com/codex/"'));
 });
@@ -60,7 +69,6 @@ test('a first-time visitor can learn about the group and join via Luma', () => {
   assert.ok(html.includes('Codex 101 workshops'));
   assert.ok(html.includes('Hackathons'));
   assert.ok(html.includes('Do I need to know how to code?'));
-  assert.ok(html.includes('independent group'));
   assert.equal(calendar, 'https://luma.com/codex-community');
   for (const path of routes) {
     const page = render(path, launch);
