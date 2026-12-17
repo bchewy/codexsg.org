@@ -1,5 +1,7 @@
 # Codex Community Singapore
 
+[![Community site deployment](https://github.com/bchewy/codexsg.org/actions/workflows/site.yml/badge.svg?branch=main&event=push)](https://github.com/bchewy/codexsg.org/actions/workflows/site.yml)
+
 [Website](https://codexsg.org/) · [Events](https://codexsg.org/events/) · [Photos](https://codexsg.org/photos/) · [2026 Wrapped](https://codexsg.org/wrapped/2026/)
 
 [![Codex Community Singapore at SGInnovate](public/community.jpg)](https://codexsg.org/)
@@ -47,7 +49,13 @@ Run `npm run check` for the Node tests and a local Wrangler dry run. Check the c
 
 1. Open a pull request against `main`. [Community site](https://github.com/bchewy/codexsg.org/actions/workflows/site.yml) runs the tests and packages a Worker version without production credentials.
 2. Merge the change. Every push to `main` runs the checks again and publishes the tested commit to [codexsg.org](https://codexsg.org/) when they pass. To redeploy the current commit, choose **Actions → Community site → Run workflow → main**.
-3. Check the workflow’s deployment result. The release verifies the Git revision on the homepage, the stylesheet and the `www` redirect. For visual changes, also try the affected pages on a phone.
+3. Confirm **Deploy codexsg.org** succeeded in the workflow. The release verifies the Git revision on the homepage, the stylesheet and the `www` redirect. For visual changes, also try the affected pages on a phone.
+
+You can check which commit is live without a Cloudflare login. The `X-Site-Revision` header should match the first 12 characters of the commit that GitHub deployed.
+
+```sh
+curl -fsSI https://codexsg.org/ | grep -i '^x-site-revision:'
+```
 
 The release uploads a version without traffic, checks for unexpected bindings and confirms that `main` and the active Worker version have stayed put. It then switches traffic to the uploaded version. Domain mappings, DNS, the hackathon portal and the attendee sync are managed separately.
 
